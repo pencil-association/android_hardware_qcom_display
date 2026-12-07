@@ -38,6 +38,7 @@
 #define __CPUHINT_H__
 
 #include <core/sdm_types.h>
+#include <mutex>
 #include <utils/sys.h>
 #include <utils/Timers.h>
 
