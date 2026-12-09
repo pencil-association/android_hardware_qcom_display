@@ -31,21 +31,27 @@
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
+#ifndef QTI_ALLOCATOR_AIDL_ONLY
 #include <hidl/LegacySupport.h>
+#endif
 #include <android/binder_manager.h>
 #include <android/binder_process.h>
 #include <aidlcommonsupport/NativeHandle.h>
 
 #include <string>
+#ifndef QTI_ALLOCATOR_AIDL_ONLY
 #include <thread>
 
 #include "QtiAllocator.h"
+#endif
 #include "QtiAllocatorAIDL.h"
 
+#ifndef QTI_ALLOCATOR_AIDL_ONLY
 using android::hardware::configureRpcThreadpool;
 using android::hardware::joinRpcThreadpool;
-using aidl::android::hardware::graphics::allocator::impl::QtiAllocatorAIDL;
 using IQtiAllocator4 = vendor::qti::hardware::display::allocator::V4_0::IQtiAllocator;
+#endif
+using aidl::android::hardware::graphics::allocator::impl::QtiAllocatorAIDL;
 
 int main(int, char **) {
   // same as SF main thread
@@ -72,6 +78,7 @@ int main(int, char **) {
   }
   ALOGI("Initialized QTI Allocator AIDL");
 
+#ifndef QTI_ALLOCATOR_AIDL_ONLY
   // Camera HALs built against the HIDL gralloc still look up IQtiAllocator
   // 4.0 to reach the QTI mapper extensions, so serve it from here as well.
   configureRpcThreadpool(4, true /*callerWillJoin*/);
@@ -83,6 +90,7 @@ int main(int, char **) {
     ALOGI("Initialized qti-allocator 4");
     std::thread([] { joinRpcThreadpool(); }).detach();
   }
+#endif
 
   ABinderProcess_setThreadPoolMaxThreadCount(4);
   ABinderProcess_startThreadPool();
