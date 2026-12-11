@@ -414,11 +414,17 @@ int GetBpp(int format) {
   }
 }
 
+#ifdef VENUS_NV12_128
+// GKI 6.1 AR50LT video stack uses the standard 128-byte stride and 32/16-line
+// scanlines layout for linear NV12 (YCbCr_420_SP_VENUS and NV12_ENCODEABLE).
+static constexpr unsigned int kVenusNV12ColorFormat = MMM_COLOR_FMT_NV12;
+#else
 // Blair lays out linear NV12 (YCbCr_420_SP_VENUS and NV12_ENCODEABLE) with
 // the Venus 512 layout: Y stride and scanlines aligned to 512, UV scanlines to
 // 256. The CamX/CHI blobs, the Codec2 C2D converter and the legacy msm_vidc
 // driver all use it, as does the stock gralloc for every usage.
 static constexpr unsigned int kVenusNV12ColorFormat = MMM_COLOR_FMT_NV12_512;
+#endif
 
 // Returns the final buffer size meant to be allocated with ion
 unsigned int GetSize(const BufferInfo &info, unsigned int alignedw, unsigned int alignedh) {

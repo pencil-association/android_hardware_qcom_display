@@ -11,6 +11,7 @@ soong_config_module_type {
         "var3",
         "llvmcov",
         "smmu_proxy",
+        "venus_nv12_128",
     ],
     properties: [
         "cflags",
@@ -130,6 +131,9 @@ qtidisplay_cc_defaults {
         },
         smmu_proxy: {
             cflags: ["-DTARGET_USES_SMMU_PROXY"],
+        },
+        venus_nv12_128: {
+            cflags: ["-DVENUS_NV12_128"],
         },
         var3 : {
             enabled: false,
