@@ -191,7 +191,7 @@ SOONG_CONFIG_NAMESPACES += qtidisplay
 SOONG_CONFIG_qtidisplay := drmpp headless llvmsa \
                            gralloc4 displayconfig_enabled \
                            default var1 var2 var3 llvmcov  \
-                           smmu_proxy
+                           smmu_proxy venus_nv12_128
 
 # Soong Values
 SOONG_CONFIG_qtidisplay_drmpp := true
@@ -205,6 +205,7 @@ SOONG_CONFIG_qtidisplay_var2 := false
 SOONG_CONFIG_qtidisplay_var3 := false
 SOONG_CONFIG_qtidisplay_llvmcov := false
 SOONG_CONFIG_qtidisplay_smmu_proxy := false
+SOONG_CONFIG_qtidisplay_venus_nv12_128 := false
 
 ifeq ($(TARGET_USES_SMMU_PROXY),true)
     SOONG_CONFIG_qtidisplay_smmu_proxy := true
